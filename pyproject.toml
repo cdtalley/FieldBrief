@@ -19,7 +19,7 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "ruff>=0.6"]
-dashboard = ["streamlit>=1.36"]
+dashboard = ["streamlit>=1.46"]
 
 [project.scripts]
 fieldbrief = "fieldbrief.cli:main"

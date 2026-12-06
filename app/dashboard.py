@@ -41,7 +41,7 @@ geo = assets.merge(counts, on="asset_id", how="left").fillna({"alerts": 0})
 geo["size"] = 40 + geo["alerts"] * 40
 st.map(geo, latitude="lat", longitude="lon", size="size")
 st.dataframe(geo[["asset_id", "name", "type", "zone", "criticality", "alerts"]],
-             hide_index=True, use_container_width=True)
+             hide_index=True, width="stretch")
 
 st.subheader("Approval queue")
 if len(queue):
@@ -50,8 +50,8 @@ if len(queue):
     queue["diagnosis"] = drafts.map(lambda d: d["diagnosis"])
     queue["priority"] = drafts.map(lambda d: d["priority"])
     queue["escalate"] = drafts.map(lambda d: d["needs_human_review"])
-    st.dataframe(queue.drop(columns="draft_json"), hide_index=True, use_container_width=True)
+    st.dataframe(queue.drop(columns="draft_json"), hide_index=True, width="stretch")
 
 st.subheader("Alerts")
 st.dataframe(alerts.drop(columns=["nearby_work_orders"]), hide_index=True,
-             use_container_width=True)
+             width="stretch")

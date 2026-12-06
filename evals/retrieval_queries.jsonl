@@ -1,0 +1,14 @@
+{"qid": "Q01", "query": "when should a crew be dispatched for low pressure", "relevant": [{"doc_id": "SOP-101", "answer": "below 35 psi for 15 minutes"}, {"doc_id": "SOP-103", "answer": "below 40 psi for 10 minutes"}]}
+{"qid": "Q02", "query": "what does a pump trip look like in SCADA data", "relevant": [{"doc_id": "SOP-102", "answer": "discharge flow falls to near zero"}]}
+{"qid": "Q03", "query": "vibration danger level mm/s shutdown", "relevant": [{"doc_id": "SOP-104", "answer": "danger level is 7.1 mm/s"}]}
+{"qid": "Q04", "query": "is a big flow increase during hydrant flushing a main break", "relevant": [{"doc_id": "SOP-105", "answer": "not a main break"}]}
+{"qid": "Q05", "query": "sensor reading stuck at the same value for hours", "relevant": [{"doc_id": "SOP-106", "answer": "same reading for 2 hours"}]}
+{"qid": "Q06", "query": "PRV downstream pressure too high failed open", "relevant": [{"doc_id": "SOP-103", "answer": "rises above 80 psi"}]}
+{"qid": "Q07", "query": "at what customer pressure is a boil water notice considered", "relevant": [{"doc_id": "SOP-101", "answer": "below 20 psi"}]}
+{"qid": "Q08", "query": "station tripped twice in one day who do I escalate to", "relevant": [{"doc_id": "SOP-102", "answer": "two trips within 24 hours"}]}
+{"qid": "Q09", "query": "convert kPa readings to psi", "relevant": [{"doc_id": "SOP-106", "answer": "1 psi = 6.895 kPa"}]}
+{"qid": "Q10", "query": "how far ahead are flushing work orders opened", "relevant": [{"doc_id": "SOP-105", "answer": "at least 24 hours ahead"}]}
+{"qid": "Q11", "query": "symptoms of bearing wear on a pump", "relevant": [{"doc_id": "SOP-104", "answer": "steady rise in vibration"}]}
+{"qid": "Q12", "query": "normal downstream operating range for a PRV", "relevant": [{"doc_id": "SOP-103", "answer": "55-70 psi"}]}
+{"qid": "Q13", "query": "main break signature pressure drop with flow rise", "relevant": [{"doc_id": "SOP-101", "answer": "rise in zone flow"}]}
+{"qid": "Q14", "query": "work order priority for a stuck transmitter", "relevant": [{"doc_id": "SOP-106", "answer": "instrumentation work order at priority 4"}]}

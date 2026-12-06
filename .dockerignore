@@ -1,0 +1,8 @@
+.venv
+.git
+data
+reports
+runs
+__pycache__
+.pytest_cache
+.ruff_cache

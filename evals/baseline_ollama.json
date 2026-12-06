@@ -1,0 +1,22 @@
+{
+  "provider": "ollama:llama3.2:3b",
+  "metrics": {
+    "n_cases": 20,
+    "task_completion_rate": 1.0,
+    "detection_recall": 1.0,
+    "diagnosis_accuracy": 0.6,
+    "diagnosis_macro_f1": 0.5714,
+    "tool_call_accuracy": 1.0,
+    "tool_exact_match_rate": 1.0,
+    "citation_support_rate": 0.8,
+    "hallucinated_citation_rate": 0.0,
+    "escalation_rate": 0.4,
+    "degraded_rate": 0.0,
+    "latency_p50_ms": 3.0,
+    "latency_p95_ms": 5.3,
+    "llm_calls": 0,
+    "llm_cache_hits": 20,
+    "est_tokens": 0,
+    "api_cost_usd": 0.0
+  }
+}

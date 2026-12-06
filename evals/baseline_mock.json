@@ -1,0 +1,22 @@
+{
+  "provider": "mock (deterministic rules)",
+  "metrics": {
+    "n_cases": 20,
+    "task_completion_rate": 1.0,
+    "detection_recall": 1.0,
+    "diagnosis_accuracy": 1.0,
+    "diagnosis_macro_f1": 1.0,
+    "tool_call_accuracy": 1.0,
+    "tool_exact_match_rate": 1.0,
+    "citation_support_rate": 1.0,
+    "hallucinated_citation_rate": 0.0,
+    "escalation_rate": 0.1,
+    "degraded_rate": 0.0,
+    "latency_p50_ms": 3.0,
+    "latency_p95_ms": 5.1,
+    "llm_calls": 0,
+    "llm_cache_hits": 0,
+    "est_tokens": 0,
+    "api_cost_usd": 0.0
+  }
+}

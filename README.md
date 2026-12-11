@@ -10,6 +10,8 @@
 > input and plants 20 known incidents. Every number below comes from running this repo on that
 > synthetic data; none of it is a result from a real customer.
 
+![FieldBrief status dashboard after `make demo`: 33 alerts, 21 incident groups, 20 drafts pending approval, 100% golden-set diagnosis accuracy in mock mode, and a map of alert counts by asset (synthetic data)](docs/dashboard.png)
+
 ## What this shows
 
 FieldBrief follows one engagement from discovery to handoff. It starts with a

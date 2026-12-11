@@ -2,6 +2,8 @@
 
 **From messy utility telemetry to cited, guarded field briefs: a forward-deployed AI engineering demo, from discovery to handoff.**
 
+**[Live demo: https://drake-talley-fieldbrief.vercel.app](https://drake-talley-fieldbrief.vercel.app)** (synthetic data, numbers from this repo's seeded run)
+
 [![CI](https://github.com/cdtalley/FieldBrief/actions/workflows/ci.yml/badge.svg)](https://github.com/cdtalley/FieldBrief/actions/workflows/ci.yml)
 ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)

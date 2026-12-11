@@ -26,3 +26,6 @@ runs/
 .DS_Store
 .idea/
 .vscode/
+
+# generated static demo page (scripts/build_site.py)
+site/

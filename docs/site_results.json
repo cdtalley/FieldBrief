@@ -1,0 +1,18 @@
+{
+  "synthetic": true,
+  "seed": 7,
+  "source": "Numbers copied from a run of this repo (make demo, make eval) on the seeded synthetic generator; see README Results.",
+  "detection": {"planted_incidents": 20, "detected": 20, "alerts": 33, "incident_groups": 21},
+  "ingest": {
+    "sensor_rows_loaded": 9907, "rows_missing_provenance": 0, "quarantined": 65,
+    "quarantine_bad_value": 20, "quarantine_missing_timestamp": 45,
+    "cross_source_duplicates_resolved": 471, "kpa_to_psi_conversions": 1986,
+    "work_orders_asset_inferred": 13, "work_orders_loaded": 40
+  },
+  "retrieval": {
+    "queries": 14,
+    "fixed": {"recall@1": 0.714, "recall@3": 0.857, "mrr": 0.774},
+    "section_aware": {"recall@1": 0.857, "recall@3": 0.929, "mrr": 0.893}
+  },
+  "llm_guardrails": {"wrong_v2_diagnoses": 8, "wrong_v2_escalated": 8, "correct_v2_diagnoses": 12, "correct_v2_escalated": 0}
+}

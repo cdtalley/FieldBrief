@@ -110,7 +110,8 @@ SOP CONFLICT: min pressure 37.74 psi is between SOP thresholds:
   SOP-101 35 psi/15 min vs SOP-103 40 psi/10 min
 ESCALATE: SOP conflict applies"""
 
-body = section(
+body = section("plain", "In plain language", "<p>A water utility receives a constant stream of sensor readings and thick maintenance manuals, and staff need to know quickly which problems are real and what to do first. This demo reads the sensor data, finds problems, looks up the matching procedure in the manuals, and drafts a short brief that cites its sources, while a person must approve every action. On a fictional utility with 20 planted problems it found all 20; a small AI model running locally diagnosed 60% of them correctly, and the system sent all 8 of its wrong answers to a human. It shows how an AI tool can be useful and still safe to hand to operations staff.</p>")
+body += section(
     "results",
     "What a run produced",
     hero

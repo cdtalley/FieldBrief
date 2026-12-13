@@ -4,6 +4,8 @@
 
 **[Live demo: https://drake-talley-fieldbrief.vercel.app](https://drake-talley-fieldbrief.vercel.app)** (synthetic data, numbers from this repo's seeded run)
 
+[![Live demo page: top of the page, desktop](docs/demo-screenshot.png)](https://drake-talley-fieldbrief.vercel.app)
+
 [![CI](https://github.com/cdtalley/FieldBrief/actions/workflows/ci.yml/badge.svg)](https://github.com/cdtalley/FieldBrief/actions/workflows/ci.yml)
 ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
@@ -13,6 +15,10 @@
 > synthetic data; none of it is a result from a real customer.
 
 ![FieldBrief status dashboard after `make demo`: 33 alerts, 21 incident groups, 20 drafts pending approval, 100% golden-set diagnosis accuracy in mock mode, and a map of alert counts by asset (synthetic data)](docs/dashboard.png)
+
+## In plain language
+
+A water utility receives a constant stream of sensor readings and thick maintenance manuals, and staff need to know quickly which problems are real and what to do first. This demo reads the sensor data, finds problems, looks up the matching procedure in the manuals, and drafts a short brief that cites its sources, while a person must approve every action. On a fictional utility with 20 planted problems it found all 20; a small AI model running locally diagnosed 60% of them correctly, and the system sent all 8 of its wrong answers to a human. It shows how an AI tool can be useful and still safe to hand to operations staff.
 
 ## What this shows
 

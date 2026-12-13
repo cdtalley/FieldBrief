@@ -10,6 +10,15 @@
 ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
+### Client story (illustrative scenario — not a real client)
+
+1. **The situation:** A mid-size water utility with a control room and field crews wants faster SCADA alarm triage — without software dispatching crews or writing to systems on its own.
+2. **What breaks:** Operators chase each alarm across trend screens, the CMMS, and SOP binders. Slow or wrong triage either burns crew time on false alarms or misses a real main break.
+3. **What I built:** FieldBrief: a provenance-first SCADA triage agent with section-aware SOP RAG, allowlisted tools, human-gated CMMS writes, and a golden-set CI gate.
+4. **How you know it works:** On synthetic Riverbend Water (seed 7): detection recall 20/20 planted incidents; llama3.2:3b diagnosis accuracy 60% with 8/8 wrong answers escalated; golden-set gate passes vs committed baselines.
+
+**Roles this maps to:** Forward Deployed Engineer, AI Engineer, Data Scientist, ML Engineer.
+
 > **Synthetic data.** Riverbend Water is a fictional utility. A seeded generator creates every
 > input and plants 20 known incidents. Every number below comes from running this repo on that
 > synthetic data; none of it is a result from a real customer.

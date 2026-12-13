@@ -24,36 +24,37 @@
     storyTimer: null,
   };
 
+  // Plot order matches the Client story strip: situation → break → system → result → proof
   var STEPS = [
     {
-      id: "ingest",
-      label: "Ingest + quarantine",
-      detail: "Provenance stamp, unit normalize, quarantine bad rows",
+      id: "situation",
+      label: "Situation: messy SCADA + SOP binders",
+      detail: "Control room gets constant alarms; crews wait on a cited next step",
     },
     {
-      id: "detect",
-      label: "Anomaly detection",
-      detail: "Diurnal-adjusted rolling robust z-score + flatline rule",
+      id: "breaks",
+      label: "What breaks: alarm without a next step",
+      detail: "Operators juggle trends, CMMS, and manuals; false or late triage costs crews",
     },
     {
-      id: "retrieve",
-      label: "SOP retrieval (TF-IDF)",
-      detail: "Section-aware chunks; score recall@1 / MRR",
+      id: "system-detect",
+      label: "System: provenance ingest + detection",
+      detail: "Clean exports, quarantine bad rows, surface incident groups",
     },
     {
-      id: "diagnose",
-      label: "Diagnosis + guardrails",
-      detail: "Rules engine or llama3.2:3b; citation allowlist; escalate on disagreement",
+      id: "system-agent",
+      label: "System: SOP RAG + guarded diagnosis",
+      detail: "Section-aware TF-IDF retrieval; rules or llama3.2:3b; citation allowlist",
     },
     {
-      id: "draft",
-      label: "Draft WO update",
-      detail: "Cited brief → approval queue (write tool blocked)",
+      id: "result",
+      label: "Result: cited draft behind ApprovalGate",
+      detail: "WO update queued; submit_work_order_update blocked until a human approves",
     },
     {
-      id: "gate",
-      label: "Golden-set regression gate",
-      detail: "20-case eval vs committed baseline_*.json",
+      id: "proof",
+      label: "Proof: golden-set regression gate",
+      detail: "20-case eval vs committed baseline_*.json in CI",
     },
   ];
 
@@ -133,26 +134,33 @@
       else if (i === state.step) cls += " is-active";
       var extra = st.detail;
       if (i === 0 && state.step >= 0) {
-        extra =
-          r.ingest.sensor_rows_loaded.toLocaleString() +
-          " rows loaded · " +
-          r.ingest.quarantined +
-          " quarantined · 0 missing provenance";
+        extra = "Synthetic Riverbend Water · seed " + r.seed + " · control room + field crews";
       } else if (i === 1 && state.step >= 1) {
         extra =
           r.detection.alerts +
           " alerts / " +
           r.detection.incident_groups +
-          " incident groups · planted " +
+          " groups still need a cited triage path";
+      } else if (i === 2 && state.step >= 2) {
+        extra =
+          r.ingest.sensor_rows_loaded.toLocaleString() +
+          " rows · " +
+          r.ingest.quarantined +
+          " quarantined · planted " +
           r.detection.detected +
           "/" +
           r.detection.planted_incidents;
-      } else if (i === 2 && state.step >= 2) {
-        extra = "citations " + s.citations.join(", ") + " · recall@1 target " + r.retrieval.section_aware["recall@1"].toFixed(3);
       } else if (i === 3 && state.step >= 3) {
-        extra = s.diagnosis + " · confidence " + s.confidence + " · provider " + state.provider;
+        extra =
+          s.diagnosis +
+          " · conf " +
+          s.confidence +
+          " · " +
+          s.citations.join(", ") +
+          " · recall@1 " +
+          r.retrieval.section_aware["recall@1"].toFixed(3);
       } else if (i === 4 && state.step >= 4) {
-        extra = s.work_order + " pending ApprovalGate";
+        extra = s.work_order + " pending ApprovalGate · write tool blocked";
       } else if (i === 5 && state.step >= 5 && state.gateResults) {
         extra = state.gateResults.passed ? "GATE PASSED vs baseline" : "GATE FAILED / human risk";
       }
@@ -747,7 +755,7 @@
     renderGateBanner();
     var g = $("#gate-chart");
     if (g) g.innerHTML = "";
-    setStatus("Guided run: G10 main_break → draft → approve → golden-set gate.", "accent");
+    setStatus("Client story replay: situation → break → system → result → proof (G10 main_break).", "accent");
     await runTriage({ fast: true });
     // Auto-approve correct claims only
     decide("approve");
@@ -760,7 +768,7 @@
     });
     await runGoldenGate({ fast: true });
     setStatus(
-      "Story complete: cited draft approved; gate passed on committed baselines (synthetic).",
+      "Plot complete: problem shown, system ran, cited draft approved, golden-set gate passed (synthetic).",
       "ok"
     );
   }

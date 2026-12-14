@@ -43,6 +43,16 @@ nav .brand{color:var(--fg);font-weight:600;letter-spacing:-.01em}
 
 .hero{padding:24px 0 6px}
 .brand-lockup{margin-bottom:10px;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:baseline}
+.story{margin:8px 0 20px;padding:0}
+.story__head{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:baseline;margin:0 0 10px}
+.story__title{font:12px/1.4 var(--mono);color:var(--accent);letter-spacing:.04em;text-transform:uppercase;margin:0}
+.story__note{font-size:12px;color:var(--muted);margin:0}
+.story__grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0}
+.story__cell{border:1px solid var(--border);border-radius:10px;padding:12px 14px;background:var(--panel);min-width:0}
+.story__cell h3{margin:0 0 6px;font:11px/1.3 var(--mono);color:var(--accent);letter-spacing:.03em;text-transform:uppercase;font-weight:600}
+.story__cell p{margin:0;font-size:13.5px;line-height:1.45;color:var(--soft)}
+.story__roles{margin:10px 0 0;font-size:13px;color:var(--muted)}
+.story__roles strong{color:var(--fg);font-weight:600}
 .kicker{font:12px/1.4 var(--mono);color:var(--accent);letter-spacing:.04em;text-transform:uppercase}
 .brand-mark{font-size:clamp(22px,3.2vw,28px);line-height:1.1;margin:0;letter-spacing:-.02em;font-weight:650;color:var(--fg)}
 .title-tech{font-size:clamp(22px,3.6vw,34px);line-height:1.22;margin:0 0 12px;letter-spacing:-.02em;font-weight:650;color:var(--fg);max-width:980px}
@@ -180,6 +190,10 @@ ul.tight{padding-left:18px;margin:8px 0}ul.tight li{margin:6px 0}
   .console__col:last-child{border-bottom:0}
   .compare{grid-template-columns:1fr}
   .sample-picker{grid-template-columns:1fr}
+  .story__grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:520px){
+  .story__grid{grid-template-columns:1fr}
 }
 @media(max-width:700px){
   .grid{grid-template-columns:repeat(2,1fr);gap:8px}
@@ -284,6 +298,7 @@ def page(*, title: str, desc: str, body: str, head_extra: str = "") -> str:
 <nav><div class="wrap">
   <a class="brand" href="{PORTFOLIO}"><span class="brand-text">{AUTHOR}</span><span class="brand-text"> · </span>FieldBrief</a>
   <div class="l">
+    <a href="#client-story">Client story</a>
     <a href="#console">Console</a>
     <a class="nav-hide-sm" href="#results">Metrics</a>
     <a class="nav-hide-sm" href="#arch">Architecture</a>

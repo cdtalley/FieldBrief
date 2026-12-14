@@ -364,6 +364,26 @@ H1 = (
     "human-gated CMMS writes, golden-set CI gate"
 )
 
+STORY_SITUATION = (
+    "A mid-size water utility with a control room and field crews wants faster SCADA alarm "
+    "triage — without software dispatching crews or writing to systems on its own."
+)
+STORY_BREAKS = (
+    "Operators chase each alarm across trend screens, the CMMS, and SOP binders. "
+    "Slow or wrong triage either burns crew time on false alarms or misses a real main break."
+)
+STORY_BUILT = (
+    "FieldBrief: a provenance-first SCADA triage agent with section-aware SOP RAG, "
+    "allowlisted tools, human-gated CMMS writes, and a golden-set CI gate."
+)
+STORY_PROOF = (
+    f"On synthetic Riverbend Water (seed {R['seed']}): detection recall "
+    f"{det['detected']}/{det['planted_incidents']} planted incidents; "
+    f"llama3.2:3b diagnosis accuracy {OLL['diagnosis_accuracy']:.0%} with "
+    f"{gr['wrong_v2_escalated']}/{gr['wrong_v2_diagnoses']} wrong answers escalated; "
+    "golden-set gate passes vs committed baselines."
+)
+
 console = f"""
 <header class="hero"><div class="wrap">
   <div class="brand-lockup">
@@ -378,6 +398,20 @@ console = f"""
     <a class="btn" href="https://www.draketalley.ai">draketalley.ai</a>
   </div>
 </div></header>
+
+<section id="client-story" class="story" aria-label="Client story"><div class="wrap">
+  <div class="story__head">
+    <h2 class="story__title">Client story</h2>
+    <p class="story__note">Illustrative scenario — fictional utility, not a real client engagement.</p>
+  </div>
+  <div class="story__grid">
+    <div class="story__cell"><h3>1. The situation</h3><p>{STORY_SITUATION}</p></div>
+    <div class="story__cell"><h3>2. What breaks</h3><p>{STORY_BREAKS}</p></div>
+    <div class="story__cell"><h3>3. What I built</h3><p>{STORY_BUILT}</p></div>
+    <div class="story__cell"><h3>4. How you know it works</h3><p>{STORY_PROOF}</p></div>
+  </div>
+  <p class="story__roles"><strong>Roles this maps to:</strong> Forward Deployed Engineer, AI Engineer, Data Scientist, ML Engineer.</p>
+</div></section>
 
 <section id="console" aria-label="Interactive FieldBrief console"><div class="wrap">
   <div class="sim-label"><i aria-hidden="true"></i> Simulated · synthetic data · no API keys · no backend</div>
@@ -398,8 +432,8 @@ console = f"""
       <div class="console__col">
         <h3>Golden cases</h3>
         <div id="sample-picker" class="sample-picker" role="listbox" aria-label="Select golden case"></div>
-        <h3>Pipeline stages</h3>
-        <div id="pipeline" class="pipe" aria-label="Pipeline stages"></div>
+        <h3>Demo plot · pipeline</h3>
+        <div id="pipeline" class="pipe" aria-label="Demo plot pipeline stages"></div>
       </div>
       <div class="console__col">
         <h3>Sensor series</h3>
